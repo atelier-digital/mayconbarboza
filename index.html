@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Maycon Barboza — Analista Reativo</title>
+
+<!-- META PREVIEW (Whatsapp/Facebook) -->
+<meta property="og:title" content="Analista Reativo — Maycon Barboza">
+<meta property="og:description" content="Leituras curtas e firmes sobre vínculos, padrões e conflitos internos.">
+<meta property="og:image" content="foto1.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="foto1.jpg">
+
+<style>
+:root{
+--bg:#f6f7f9; --card:#fff; --accent:#2b6df6; --muted:#6b6b75; --text:#222;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:900px;margin:28px auto;padding:18px}
+.header{display:flex;gap:16px;align-items:center}
+.avatar{width:110px;height:110px;border-radius:12px;object-fit:cover;border:3px solid rgba(43,109,246,0.12)}
+.title{font-size:26px;margin:0}
+.subtitle{color:var(--muted);margin-top:6px}
+.card{background:var(--card);padding:20px;border-radius:12px;box-shadow:0 8px 30px rgba(20,20,30,0.06);margin-top:18px}
+.grid{display:flex;gap:12px;margin-top:14px}
+.grid img{width:32%;border-radius:8px;object-fit:cover}
+.cta{display:inline-block;background:var(--accent);color:#fff;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:600;margin-top:12px}
+.notice{margin-top:14px;padding:12px;border-radius:10px;background:#fff3f0;color:#6b2a2a;border-left:4px solid rgba(216,80,62,0.14)}
+.footer{margin-top:18px;color:var(--muted);font-size:13px}
+.small{font-size:13px;color:var(--muted)}
+/* Watson floating container spacer (so it doesn't cover content) */
+.watson-space{height:70px}
+
+/* responsive */
+@media(max-width:680px){.grid{flex-direction:column}.grid img{width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="header">
+<img class="avatar" src="foto1.jpg" alt="Maycon Barboza">
+<div>
+<h1 class="title">Analista Reativo — Maycon Barboza</h1>
+<div class="subtitle">Voz simbólica para reflexão clínica — presença reflexiva, não substitui terapia.</div>
+<div class="small">Fala em primeira pessoa; confidencialidade afirmada abaixo.</div>
+</div>
+</div>
+
+<div class="card" role="main">
+<p>O Analista Reativo propõe leituras curtas e firmes sobre vínculos, padrões e conflitos internos. Serve como instrumento reflexivo — não substitui acompanhamento clínico.</p>
+
+<a class="cta" id="openChat" href="#" role="button">Abrir conversa</a>
+
+<div class="grid" aria-hidden="false">
+<img src="foto1.jpg" alt="">
+<img src="foto2.jpg" alt="">
+<img src="foto3.jpg" alt="">
+</div>
+
+<div class="notice">
+<strong>Aviso importante:</strong> este assistente não fornece diagnósticos, orientações médicas, nutricionais ou terapêuticas. Não substitui terapia.
+</div>
+
+<p class="small" style="margin-top:12px"><strong>Em caso de risco ou crise:</strong> procure ajuda imediata. No Brasil, o CVV atende 24h pelo <strong>188</strong>.</p>
+
+<p class="footer">
+<a href="privacy.html">Política de Privacidade</a> • Conversas privadas; Maycon não acessa o conteúdo deste link.
+</p>
+</div>
+</div>
+
+<div class="watson-space"></div>
+
+<!-- MODAL SIMPLES ANTES DE ABRIR CHAT -->
+<div id="modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);align-items:center;justify-content:center;">
+<div style="background:#fff;padding:16px;border-radius:10px;max-width:420px;margin:20px;">
+<p style="margin:0 0 8px"><strong>Atenção</strong></p>
+<p style="margin:0 0 12px">Este é um espaço de reflexão. Não substitui sessões clínicas. Deseja abrir a conversa?</p>
+<div style="text-align:right">
+<button id="modalCancel" style="margin-right:8px">Cancelar</button>
+<button id="modalConfirm" style="background:var(--accent);color:#fff;border:none;padding:8px 12px;border-radius:8px;">Continuar</button>
+</div>
+</div>
+</div>
+
+<!-- Watson assistant snippet (coloque o script fornecido pela IBM/Watson) -->
+<script>
+// substitua os IDs abaixo pelo snippet/IDs reais da sua integração Watson (ex.: integrationID, region, serviceInstanceID)
+window.watsonAssistantChatOptions = {
+integrationID: "6f4c306d-a746-496f-b2c1-0ecf69b69af3",
+region: "us-south",
+serviceInstanceID: "99b8a9c7-7e40-4178-965d-4b0ded28035a",
+onLoad: async (instance) => { await instance.render(); instance.updateCSS({ bottom: "18px", right: "18px" }); }
+};
+setTimeout(function(){
+const t=document.createElement('script');
+t.src="https://web-chat.global.assistant.watson.appdomain.cloud/versions/latest/WatsonAssistantChatEntry.js";
+document.head.appendChild(t);
+}, 500);
+
+// Modal + abertura do chat
+const CHAT_URL = "about:blank"; // não usado se watson abre em widget
+document.getElementById('openChat').addEventListener('click', e=>{
+e.preventDefault();
+document.getElementById('modal').style.display='flex';
+});
+document.getElementById('modalCancel').addEventListener('click', ()=>{ document.getElementById('modal').style.display='none'; });
+document.getElementById('modalConfirm').addEventListener('click', ()=> {
+document.getElementById('modal').style.display='none';
+// se watson já carregou, abre o widget (API do Watson)
+if(window.watsonAssistantChatOptions && window.watsonAssistantChatOptions.onLoad){
+// tentativa de abrir widget se disponível
+try{ window.watsonAssistantChatOptions.onLoad(window.watsonAssistantChatOptions); }catch(e){}
+}
+});
+</script>
+
+</body>
+</html>
+
